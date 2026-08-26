@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator</title>
+    <link rel=" stylesheet" href="style.css">
+    <link hrf="mainfunction.js">
+</head>
+<body>
+    <div class="all">
+        <div class="main">
+            <input id="result" type="text" placeholder="0" style="height: 50px; width: 252px;">
+        </div>
+        <div class="main2">  
+            <button onclick="display('7')" ><h3>7</h3></button>
+            <button onclick="display('8')"  ><h3>8</h3></button>
+            <button onclick="display('9')"  ><h3>9</h3></button>
+            <button id="ab" onclick="display('+')" ><h3>+</h3></button>
+        </div>
+        <div class="main3">    
+            <button  onclick="display('4')" ><h3>4</h3></button>
+            <button onclick="display('5')" ><h3>5</h3></button>
+            <button  onclick="display('6')" ><h3>6</h3></button>
+            <button id="ab" onclick="display('-')"><h3>-</h3></button>
+        </div>
+        <div class="main4">   
+            <button onclick="display('3')"  ><h3>3</h3></button>
+             <button onclick="display('2')"  ><h3>2</h3></button>
+
+            <button onclick="display('1')" ><h3>1</h3></button>
+            <button id="ab" onclick="display('*')" ><h3>*</h3></button>
+        </div>
+        <div class="main5">
+            <button onclick="del()" id="ac"><h3>AC</h3></button>
+            <button  onclick=><h3>0</h3></button>
+             <button  onclick="calculate('=')"  class="eval" ><h3>=</h3></button>
+            <button id="ab" onclick="display('/')" ><h3>/</h3></button>
+        </div>
+
+    </div>
+    <script>
+        var result=document.getElementById("result")
+        
+    
+        function display(num)
+        {
+             result.value+=num;
+            
+        }
+        function calculate(){
+            try{
+                 result.value=eval(result.value);
+            }
+            catch(err)
+            {
+                alert("invalid")
+            }
+        }
+        function del(){
+            result.value= result.value.slice(0,-5);
+        } 
+
+
+    </script>
+</body>
+</html>
